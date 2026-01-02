@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<ui:composition template="/layout.xhtml">
+	<ui:define name="title">Customer</ui:define>
+
+	<ui:define name="content">
+
+		<f:metadata>
+            <f:viewAction action="#{customerBean.load()}" onPostback="false" />
+        </f:metadata>
+
+        <h:form id="customerform">
+        	<h:messages globalOnly="false" layout="table" showDetail="true" style="color:red; margin-bottom:10px;" />
+            <fieldset style="margin-bottom:20px; padding:10px; border:1px solid #ccc;">
+                <legend>
+                    #{empty customerBean.customerId ? 'Create new customer' : 'Edit customer'}
+                </legend>
+
+                <div>
+                    <h:outputLabel for="firstName" value="First name:" />
+                    <h:inputText id="firstName" value="#{customerBean.customer.firstName}"
+                        required="true" label="First name" />
+                </div>
+
+                <div>
+                    <h:outputLabel for="lastName" value="Last name:" />
+                    <h:inputText id="lastName" value="#{customerBean.customer.lastName}"
+                        required="true" label="Last name" />
+                </div>
+
+                <div>
+                    <h:outputLabel for="email" value="E-mail:" />
+                    <h:inputText id="email" value="#{customerBean.customer.email}"
+                        required="true" label="Email"
+                        validatorMessage="Please enter a valid E-mail:" />
+                </div>
+
+                <div>
+                    <h:outputLabel for="dob" value="Date of Birth:" />
+                    <h:inputText id="dob" value="#{customerBean.customer.dob}"
+                        required="true" label="Date of Birth"/>
+                </div>
+
+                <div style="margin-top:10px;">
+                    <h:commandButton value="Save" action="#{customerBean.saveRedirect}" />
+                </div>
+
+            </fieldset>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</html>

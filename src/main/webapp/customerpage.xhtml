@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<ui:composition template="/layout.xhtml">
+
+<ui:define name="title">Customer Management</ui:define>
+
+<ui:define name="content">
+
+    <h:form id="customerForm">
+    <h:messages globalOnly="false" layout="table" showDetail="true" style="color:red; margin-bottom:10px;" />
+    
+
+        <!-- Panel: Add new customer -->
+        <h:panelGroup layout="block" style="border:1px solid #ccc; padding:10px; margin-bottom:20px;">
+            <h3>Add New Customer</h3>
+
+            <h:panelGrid columns="2" columnClasses="label,value" cellpadding="5">
+
+                <h:outputLabel for="firstName" value="First Name:" />
+                <h:inputText id="firstName"
+                             value="#{customerBean.customer.firstName}"
+                             required="true" label="First Name" />
+
+                <h:outputLabel for="lastName" value="Last Name:" />
+                <h:inputText id="lastName"
+                             value="#{customerBean.customer.lastName}"
+                             required="true" label="Last Name" />
+
+                <h:outputLabel for="email" value="Email:" />
+                <h:inputText id="email"
+                             value="#{customerBean.customer.email}"
+                             required="true" label="Email">
+                    <f:validateRegex pattern="^.+@.+\..+$" />
+                </h:inputText>
+
+                <h:outputLabel for="dob" value="Date of Birth:" />
+                <h:inputText id="dob"
+                             value="#{customerBean.customer.dob}"
+                             required="true" label="Date of Birth"/>
+
+            </h:panelGrid>
+
+            <h:commandButton value="Save"
+                             style="margin-top:10px;" 
+                             action="#{customerBean.save}" >
+                <f:ajax execute="@form" render="@form customersTable" />
+            </h:commandButton>
+        </h:panelGroup>
+        
+        <h:panelGroup layout="block" style="margin-top:20px;">
+        <h3>Search</h3>
+			<h:panelGrid columns="2">
+
+        		<h:outputLabel for="searchFirstName" value="First name:" />
+        		<h:inputText id="searchFirstName"
+                     	value="#{customerBean.firstName}" />
+
+        		<h:outputLabel for="searchLastName" value="Last name:" />
+        		<h:inputText id="searchLastName"
+                     	value="#{customerBean.lastName}" />
+    		</h:panelGrid>
+    		
+			<h:commandButton value="Start"
+                             style="margin-top:10px;" 
+                             action="#{customerBean.search}">
+                <f:ajax execute="searchFirstName searchLastName" render="customersTable" />
+            </h:commandButton>
+        </h:panelGroup>
+
+        <!-- Panel: All customers -->
+        <h:panelGroup layout="block" style="border:1px solid #ccc; padding:10px;">
+            <h3>All Customers</h3>
+
+            <h:dataTable id="customersTable" var="k" value="#{customerBean.customers}" border="1">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{k.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">First Name</f:facet>
+                    #{k.firstName}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Last Name</f:facet>
+                    #{k.lastName}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Email</f:facet>
+                    #{k.email}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Date of Birth</f:facet>
+                    #{k.dob}
+                </h:column>
+
+                <h:column>
+                    <h:commandButton value="Edit" action="#{customerBean.edit(k.id)}" immediate="true" />
+                </h:column>
+
+                <h:column>
+                    <h:commandButton value="Delete"
+                                     action="#{customerBean.remove(k.id)}"
+                                     onclick="return confirm('Really delete?');">
+                                     <f:ajax execute="@this" render="customersTable @form" />
+                    </h:commandButton>
+                </h:column>
+
+            </h:dataTable>
+
+        </h:panelGroup>
+
+    </h:form>
+
+</ui:define>
+
+</ui:composition>
+</html>

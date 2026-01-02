@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title><ui:insert name="title">Customer Management</ui:insert></title>
+    <meta charset="UTF-8" />
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        .layout {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .header {
+            padding: 10px;
+            background-color: #eaeaea;
+            border-bottom: 1px solid #ccc;
+        }
+        .nav-links li {
+            list-style: none;
+            margin-bottom: 4px;
+        }
+        .center {
+            flex: 1;
+            padding: 10px;
+        }
+        .south {
+            height: 50px;
+            text-align: center;
+            background-color: #f0f0f0;
+            line-height: 50px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <!-- =========================== -->
+    <!--   LOGIN + NAVIGATION BLOCK  -->
+    <!-- =========================== -->
+    <div id ="headerDetails" class="header">
+
+        <!-- LOGIN STATUS TEXT -->
+        <div>
+            <h:outputText 
+                value="#{customerLogin.loginStatus 
+                        ? 'Logged in as: '.concat(customerLogin.currentUser) 
+                        : 'Not logged in'}" />
+        </div>
+
+        <!-- NAVIGATION (only when logged in) -->
+        <h:panelGroup rendered="#{customerLogin.loginStatus}">
+            <ul class="nav-links">
+                <li><h:link outcome="/index" value="Starting Page" /></li>
+                <li><h:link outcome="/customerpage" value="Customer List" /></li>
+                <li><h:link outcome="/customerform" value="Customer Form" /></li>
+            </ul>
+
+            <!-- LOGOUT BUTTON -->
+            <h:form style="display:inline;">
+                <h:commandButton value="Logout" action="#{customerLogin.logout}" />
+            </h:form>
+        </h:panelGroup>
+
+    </div>
+
+    <div class="layout">
+
+        <div class="center">
+            <ui:insert name="content"/>
+        </div>
+
+        <div class="south">
+            <small>2025 Erwin Seibel</small>
+        </div>
+
+    </div>
+
+</h:body>
+</html>
